@@ -1,19 +1,42 @@
-# Knapsack Problem: Greedy vs. Dynamic Programming
+# 🎒 Knapsack Problem: Greedy vs. Dynamic Programming
 
-Comparative theoretical and experimental study of the **0/1 Knapsack Problem** comparing a **Greedy** approach (value-to-weight ratio) against **Dynamic Programming** (`2D` table and space-optimized `1D` array) in **Java**, developed for the **Design and Analysis of Algorithms** course at **Shaqra University** (College of Computing & Information Technology).
+> Comparative theoretical and experimental study of the **0/1 Knapsack Problem** comparing a **Greedy** approach (value-to-weight ratio) against **Dynamic Programming** (`2D` table and space-optimized `1D` array) in **Java**, developed for the **Design and Analysis of Algorithms** course at **Shaqra University** (College of Computing & Information Technology).
 
-## Repository Contents
-- **`src/GreedyKnapsack.java`:** Implements `solve(w, v, W)` by sorting item indices in descending order of `value / weight` ratio and greedily selecting items that fit within capacity $W$ ($O(n \log n)$ time, $O(n)$ extra space).
-- **`src/DPKnapsack.java`:** Implements `solve2D(w, v, W)` using a full `(n + 1) x (W + 1)` table ($O(nW)$ time and space) and `solve1D(w, v, W)` using a single `W + 1` array ($O(nW)$ time, $O(W)$ space).
-- **`src/DataGenerator.java`:** Implements `generate(n, maxW, maxV, seed)` to produce reproducible random item weights and values using `java.util.Random`.
-- **`src/Main.java`:** Runs correctness checks (a Greedy counterexample where Greedy returns `160` vs. optimal `220`, plus `100` seeded random test cases), JIT warm-up, Experiment 1 (varying $n$ with $W = 5n$), and Experiment 2 (fixed $n = 1000$, varying $W$).
+---
 
-## Project Structure
+## ✨ Overview & Key Highlights
+
+* **⚡ Greedy Approach (`GreedyKnapsack.java`):** Ranks items in descending order by `value / weight` ratio and greedily adds items that fit within the remaining capacity. Runs in $O(n \log n)$ time with $O(n)$ extra space, offering fast execution and near-optimal results on tested random inputs without guaranteeing optimality.
+* **🧠 Dynamic Programming (`DPKnapsack.java`):** Computes optimal solutions in $O(nW)$ time with two variants:
+  * **`solve2D`:** Full `(n + 1) x (W + 1)` DP table — Time $O(nW)$, Space $O(nW)$.
+  * **`solve1D`:** Space-optimized single array of size `W + 1` — Time $O(nW)$, Space $O(W)$.
+* **🧪 Experimental Suite (`Main.java` & `DataGenerator.java`):**
+  * **Test 1 (Greedy Failure Counterexample):** Capacity `W = 50` with items `(10, 60)`, `(20, 100)`, `(30, 120)` — Greedy yields `160` while DP reaches the optimal `220`.
+  * **Test 2 (Random Correctness Check):** 100 seeded random test cases verifying `DP2D == DP1D` and `Greedy <= DP`.
+  * **Experiment 1:** Varying item count $n$ (`100` to `10000`) with $W = 5n$ (skipping 2D for large $n \ge 5000$ due to memory size).
+  * **Experiment 2:** Fixed $n = 1000$ while varying capacity $W$ (`500` to `50000`).
+
+---
+
+## 📊 Complexity Summary
+
+| Approach / Variant | Time Complexity | Space Complexity | Optimality |
+| :--- | :---: | :---: | :---: |
+| **Greedy** (`solve`) | $O(n \log n)$ | $O(n)$ | Near-optimal (not guaranteed) |
+| **DP 2D** (`solve2D`) | $O(nW)$ | $O(nW)$ | Guaranteed optimal |
+| **DP 1D** (`solve1D`) | $O(nW)$ | $O(W)$ | Guaranteed optimal |
+
+---
+
+## 📁 Project Structure
+
 ```text
-knapsack-greedy-vs-dp/
-├── README.md
-└── src/
-    ├── GreedyKnapsack.java
-    ├── DPKnapsack.java
-    ├── DataGenerator.java
-    └── Main.java
+Knapsack-Problem-Greedy-vs-Dynamic-Programming-/
+├── 📄 README.md
+├── 📂 docs/
+│   └── 📑 Knapsack_Greedy_vs_DP_Report.pdf
+└── 📂 src/
+    ├── ☕ GreedyKnapsack.java
+    ├── ☕ DPKnapsack.java
+    ├── ☕ DataGenerator.java
+    └── ☕ Main.java
